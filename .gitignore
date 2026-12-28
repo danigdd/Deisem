@@ -4,3 +4,5 @@ content/
 
 venv/
 datasets/
+
+__pycache__/
