@@ -1,7 +1,7 @@
 import pyarrow.parquet as pq
 import pandas as pd
 from tqdm import tqdm
-from print_dataset_info import print_dataset_info
+from utils.print_dataset_info import print_dataset_info
 
 def read_training_cic() -> pd.DataFrame:
     try:
@@ -21,6 +21,7 @@ def read_training_cic() -> pd.DataFrame:
             exit(1)
 
         print_dataset_info(full_training_df)
+        return full_training_df
     except FileNotFoundError:
         print("Parquet training file not found.\nPlease download the file, put in the datasets folder and try again.")
         exit(1)
