@@ -19,7 +19,7 @@ def read_training_cic() -> pd.DataFrame:
         
 
         rng = np.random.default_rng(42)
-        sample_probability = 1_000_000 / 9_167_581 #change 100_000 to desired number of rows
+        sample_probability = 2_000_000 / 9_167_581 #change 100_000 to desired number of rows
         selected = []
 
         for batch in tqdm(parquet_file.iter_batches(batch_size=100_000), desc="Reading CIC dataset...", total=92):
@@ -34,6 +34,8 @@ def read_training_cic() -> pd.DataFrame:
             exit(1)
 
         print_dataset_info(full_training_df)
+
+        print(full_training_df.value_counts("Label"))
         return full_training_df
     except FileNotFoundError:
         print("Parquet training file not found.\nPlease download the file, put in the datasets folder and try again.")
