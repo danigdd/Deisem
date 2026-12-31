@@ -6,14 +6,10 @@ import time
 def train_logistic_regression(
     X_train: pd.DataFrame,
     y_train: pd.Series,
-    X_test,
-    y_test
 ):
     scaler = StandardScaler()
 
     X_trained_scaled = scaler.fit_transform(X_train)
-    X_test_scaled = scaler.transform(X_test)
-
 
     model = LogisticRegression(
         class_weight='balanced',
@@ -27,13 +23,12 @@ def train_logistic_regression(
 
     start = time.time()
 
-    model.fit(X_trained_scaled[:500_000], y_train[:500_000])
+    model.fit(X_trained_scaled, y_train)
 
     elapsed = time.time() - start
 
     print(f"\nTraining completed in {elapsed:.2f} seconds")
     print(f"Iterations used: {model.n_iter_}")
 
-    preds = model.predict(X_test_scaled)
 
 
