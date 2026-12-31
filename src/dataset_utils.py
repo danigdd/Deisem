@@ -12,8 +12,6 @@ def train_test_validation(dataframe_to_split : pd.DataFrame) -> Tuple[pd.DataFra
 
 def split_features_and_labels(dataframe_to_split : pd.DataFrame) -> Tuple[pd.DataFrame, pd.Series]:
     X_set = dataframe_to_split.drop(["Label", "ClassLabel", "Target"], axis=1)
-    print_dataset_info(X_set)
     y_set = dataframe_to_split["Target"]
-    print_dataset_info(y_set)
     
     return X_set, y_set
