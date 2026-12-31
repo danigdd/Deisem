@@ -17,19 +17,12 @@ def read_training_cic() -> pd.DataFrame:
         # we do not select the row. Otherwise, we select it and append it to our dataframe for the current batch.
         # When all iterations are done, we use pd.concat
         
-        # full_training_df = pd.concat([
-        #     batch.to_pandas() 
-        #     for batch in tqdm(
-        #         parquet_file.iter_batches(batch_size=100000),
-        #         desc= "Reading CIC dataset...", total=92
-        #         )
-        #         ], ignore_index=True)
 
         rng = np.random.default_rng(42)
         sample_probability = 100_000 / 9_167_581
         selected = []
 
-        for batch in parquet_file.iter_batches(batch_size=100_000):
+        for batch in tqdm(parquet_file.iter_batches(batch_size=100_000), desc="Reading CIC dataset...", total=92):
             batch_df = batch.to_pandas()
             mask = rng.random(len(batch_df)) < sample_probability
             selected.append(batch_df.loc[mask])
