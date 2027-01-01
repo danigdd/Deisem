@@ -19,7 +19,7 @@ def read_training_cic() -> pd.DataFrame:
         
 
         rng = np.random.default_rng(42)
-        sample_probability = 8_000_000 / 9_167_581 #change 100_000 to desired number of rows
+        sample_probability = 6_000_000 / 9_167_581 #change 100_000 to desired number of rows
         selected = []
 
         for batch in tqdm(parquet_file.iter_batches(batch_size=100_000), desc="Reading CIC dataset...", total=92):
