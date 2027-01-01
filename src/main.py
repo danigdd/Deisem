@@ -2,7 +2,7 @@ from read_training_file import read_training_cic
 from dataset_utils import train_test_validation
 from dataset_utils import split_features_and_labels
 from models.logistic_regression import train_logistic_regression
-from predict_model import calculate_accuracy
+from test_model import calculate_accuracy
 from scaler import scale_data
 
 def main():
