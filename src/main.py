@@ -24,10 +24,10 @@ def main():
 
     print("Done")
 
-    #train_logistic_regression(X_train_scaled, y_train, X_test_scaled, y_test)
+    train_logistic_regression(X_train_scaled, y_train, X_test_scaled, y_test)
     print("Skipping training...")
 
-    calculate_accuracy("logistic_regression", X_test_scaled, y_test)
+    #calculate_accuracy("logistic_regression", X_test_scaled, y_test)
 
 
 
