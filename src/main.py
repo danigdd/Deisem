@@ -1,9 +1,11 @@
 from read_training_file import read_training_cic
 from dataset_utils import train_test_validation
+from utils.print_model_info import print_model_info
 from dataset_utils import split_features_and_labels
 from models.logistic_regression import train_logistic_regression
 from test_model import calculate_accuracy
 from scaler import scale_data
+from utils.load_model import load_model
 
 def main():
     full_training_df = read_training_cic()
@@ -24,10 +26,12 @@ def main():
 
     print("Done")
 
-    train_logistic_regression(X_train_scaled, y_train, X_test_scaled, y_test)
+    #train_logistic_regression(X_train_scaled, y_train, X_test_scaled, y_test)
     print("Skipping training...")
 
-    #calculate_accuracy("logistic_regression", X_test_scaled, y_test)
+    model = load_model("logistic_regression")
+
+    print_model_info(model, X_test_scaled, y_test)
 
 
 
